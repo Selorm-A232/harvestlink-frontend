@@ -50,8 +50,8 @@ async function loadListings(searchTerm = '', locationFilter = '') {
     if (locationFilter) params.append('market_location', locationFilter);
 
     const url = params.toString()
-      ? `${API_BASE_URL}/listings?${params.toString()}`
-      : `${API_BASE_URL}/listings`;
+  ? `${API_BASE_URL}/api/listings?${params.toString()}`
+  : `${API_BASE_URL}/api/listings`;
 
     const response = await fetch(url);
     const data = await response.json();
@@ -121,7 +121,7 @@ async function handleAddListing(event) {
   const statusMsg = document.getElementById('listing-form-msg');
 
   try {
-    const response = await fetch(`${API_BASE_URL}/listings`, {
+    const response = await fetch(`${API_BASE_URL}/api/listings`,{
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -175,7 +175,7 @@ async function handleSendInquiry(listingId, produceName) {
   const message = prompt(`Optional message for "${produceName}" (pickup date, offer, etc.):`) || '';
 
   try {
-    const response = await fetch(`${API_BASE_URL}/inquiries`, {
+    const response = await fetch(`${API_BASE_URL}/api/inquiries`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
