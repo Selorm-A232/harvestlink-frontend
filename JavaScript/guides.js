@@ -106,7 +106,7 @@ async function handleAddGuide(event) {
   const statusMsg = document.getElementById('guide-form-msg');
 
   try {
-    const response = await fetch(`${API_BASE_URL}/guides`, {
+    const response = await fetch(`${API_BASE_URL}/api/guides`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

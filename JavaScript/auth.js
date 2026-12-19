@@ -35,7 +35,7 @@ loginForm.addEventListener('submit', async (event) => {
   const password = document.getElementById('login-password').value;
 
   try {
-    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+    const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
@@ -75,7 +75,7 @@ registerForm.addEventListener('submit', async (event) => {
   const contact_info = document.getElementById('reg-contact').value.trim();
 
   try {
-    const response = await fetch(`${API_BASE_URL}/auth/register`, {
+    const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
