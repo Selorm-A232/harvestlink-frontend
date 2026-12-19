@@ -50,8 +50,8 @@ async function loadGuides(cropCategory = '', topic = '') {
     if (topic) params.append('topic', topic);
 
     const url = params.toString()
-      ? `${API_BASE_URL}/guides?${params.toString()}`
-      : `${API_BASE_URL}/guides`;
+      ? `${API_BASE_URL}/api/guides?${params.toString()}`
+      : `${API_BASE_URL}/api/guides`;
 
     const response = await fetch(url);
     const data = await response.json();
