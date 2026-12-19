@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storage Guides | HarvestLink Board</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand">HarvestLink<span>Board</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Produce Board</a>
+        <a href="guides.html" class="active">Storage Guides</a>
+        <div id="auth-links"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Post-Harvest Storage Guides</h1>
+      <p>Practical tips from agricultural educators to keep crops fresher longer and reduce spoilage.</p>
+    </section>
+
+    <section class="filter-bar">
+      <form id="guide-filter-form" class="filter-form">
+        <input type="text" id="search-crop-category" placeholder="Filter by crop category (e.g. Vegetables, Grains)...">
+        <input type="text" id="search-topic" placeholder="Filter by topic (e.g. Post-Harvest Storage)...">
+        <button type="submit" class="btn btn-primary">Filter</button>
+      </form>
+    </section>
+
+    <section id="educator-add-guide" class="card form-section" style="display: none;">
+      <h2>+ Publish a New Storage Guide</h2>
+      <form id="add-guide-form" class="grid-form">
+        <div class="form-group">
+          <label for="guide_title">Guide Title</label>
+          <input type="text" id="guide_title" placeholder="e.g. Storing Tomatoes Without Cold Rooms" required>
+        </div>
+        <div class="form-group">
+          <label for="crop_category">Crop Category</label>
+          <input type="text" id="crop_category" placeholder="e.g. Vegetables, Grains, Tubers">
+        </div>
+        <div class="form-group">
+          <label for="topic">Topic</label>
+          <input type="text" id="topic" placeholder="e.g. Post-Harvest Storage">
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label for="summary">Short Summary</label>
+          <input type="text" id="summary" placeholder="One-sentence overview of what this guide covers">
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label for="content">Full Guide Content</label>
+          <textarea id="content" rows="5" placeholder="Write the step-by-step storage or handling advice..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Publish Guide</button>
+          <p id="guide-form-msg" class="msg"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="listings-section">
+      <h2>All Published Guides</h2>
+      <div id="guides-grid" class="listings-grid">
+        <p class="loading-text">Loading guides...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 HarvestLink Board — Supporting Local Farmers &amp; Reducing Spoilage</p>
+    </div>
+  </footer>
+
+  <script src="JavaScript/guides.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HarvestLink Board | Local Farmgate Prices & Produce</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand">HarvestLink<span>Board</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Produce Board</a>
+        <a href="guides.html">Storage Guides</a>
+        <div id="auth-links"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Fresh Farmgate Produce &amp; Prices</h1>
+      <p>Connect directly with local farmers, check current market prices, and reduce post-harvest spoilage.</p>
+    </section>
+
+    <section class="filter-bar">
+      <form id="filter-form" class="filter-form">
+        <input type="text" id="search-produce" placeholder="Search produce (e.g. Tomatoes, Maize)...">
+        <input type="text" id="search-location" placeholder="Location (e.g. Makola, Kumasi)...">
+        <button type="submit" class="btn btn-primary">Filter</button>
+      </form>
+    </section>
+
+    <section id="farmer-add-listing" class="card form-section" style="display: none;">
+      <h2>+ Add New Produce Listing</h2>
+      <form id="add-listing-form" class="grid-form">
+        <div class="form-group">
+          <label for="produce_name">Produce Name</label>
+          <input type="text" id="produce_name" placeholder="e.g. Fresh Tomatoes" required>
+        </div>
+        <div class="form-group">
+          <label for="variety">Variety (Optional)</label>
+          <input type="text" id="variety" placeholder="e.g. Roma, Local">
+        </div>
+        <div class="form-group">
+          <label for="unit_price">Unit Price (GHS)</label>
+          <input type="number" id="unit_price" step="0.01" min="0" placeholder="e.g. 120.00" required>
+        </div>
+        <div class="form-group">
+          <label for="quantity">Quantity Available</label>
+          <input type="number" id="quantity" min="1" placeholder="e.g. 25" required>
+        </div>
+        <div class="form-group">
+          <label for="unit">Unit</label>
+          <input type="text" id="unit" placeholder="e.g. crate, bag, kg" required>
+        </div>
+        <div class="form-group">
+          <label for="market_location">Market / Farm Location</label>
+          <input type="text" id="market_location" placeholder="e.g. Madina Market" required>
+        </div>
+        <div class="form-group">
+          <label for="freshness_status">Freshness Status</label>
+          <select id="freshness_status">
+            <option value="Fresh Harvest">Fresh Harvest</option>
+            <option value="Same Day">Same Day</option>
+            <option value="Ready to Move">Ready to Move</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label for="notes">Notes (Optional)</label>
+          <textarea id="notes" rows="2" placeholder="Any extra details about pickup, grading, or packaging..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Post Listing</button>
+          <p id="listing-form-msg" class="msg"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="listings-section">
+      <h2>Available Produce</h2>
+      <div id="listings-grid" class="listings-grid">
+        <p class="loading-text">Loading produce listings...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 HarvestLink Board — Supporting Local Farmers &amp; Reducing Spoilage</p>
+    </div>
+  </footer>
+
+  <script src="JavaScript/index.js"></script>
+</body>
+</html>
